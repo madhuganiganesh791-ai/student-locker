@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Locker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-card">
+    <h1>🔐 Student Locker</h1>
+    <p>Secure student information manager</p>
+
+    <div id="loginBox">
+      <h2>Login</h2>
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPin" type="password" maxlength="4" placeholder="4 Digit PIN">
+      <button onclick="login()">Unlock</button>
+      <p>New user? <span onclick="showSignup()">Sign up</span></p>
+    </div>
+
+    <div id="signupBox" style="display:none">
+      <h2>Create Account</h2>
+      <input id="signupName" placeholder="Full Name">
+      <input id="signupEmail" type="email" placeholder="Email">
+      <input id="signupPin" type="password" maxlength="4" placeholder="Create 4 Digit PIN">
+      <button onclick="signup()">Create Account</button>
+      <p>Already user? <span onclick="showLogin()">Login</span></p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

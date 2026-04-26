@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Locker Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <h2>🔐 Student Locker</h2>
+    <p>Secure student information manager</p>
+
+    <img id="sidePhoto" class="avatar" src="https://via.placeholder.com/150">
+    <h2 id="sideName">Student</h2>
+    <p id="sideBranch">Branch</p>
+    <p id="sideCollege">College</p>
+
+    <button onclick="openTab('about')">About</button>
+    <button onclick="openTab('projects')">Projects</button>
+    <button onclick="openTab('certificates')">Certificates</button>
+    <button onclick="openTab('socials')">Social Links</button>
+
+    <div class="stats">
+      <h3>Quick Stats</h3>
+      <p>Projects: <b id="projectCount">0</b></p>
+      <p>Certificates: <b id="certCount">0</b></p>
+      <p>Social Links: <b id="socialCount">0</b></p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">About</h1>
+        <p>Manage your student information safely</p>
+      </div>
+
+      <div class="top-actions">
+        <button onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+        <button class="logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="active" onclick="openTab('about')">About</button>
+      <button onclick="openTab('projects')">Projects</button>
+      <button onclick="openTab('certificates')">Certificates</button>
+      <button onclick="openTab('socials')">Social Links</button>
+    </nav>
+
+    <!-- ABOUT -->
+    <section id="about" class="tab-section active">
+      <button onclick="toggleForm('aboutForm')">✏️ Edit About</button>
+
+      <div id="aboutForm" class="form-box hidden">
+        <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(event)">
+        <input id="fullName" placeholder="Full Name">
+        <input id="dob" placeholder="Date of Birth">
+        <input id="gender" placeholder="Gender">
+        <input id="blood" placeholder="Blood Group">
+        <input id="phone" placeholder="Phone">
+        <input id="studentEmail" placeholder="Email">
+        <input id="address" placeholder="Address">
+        <input id="emergency" placeholder="Emergency Contact">
+
+        <input id="college" placeholder="College">
+        <input id="branch" placeholder="Branch">
+        <input id="roll" placeholder="Roll Number">
+        <input id="section" placeholder="Section">
+        <input id="semester" placeholder="Semester">
+        <input id="academicYear" placeholder="Academic Year">
+        <input id="ssc" placeholder="SSC Marks / GPA">
+        <input id="inter" placeholder="Intermediate Marks">
+
+        <input id="father" placeholder="Father Name">
+        <input id="mother" placeholder="Mother Name">
+        <input id="parentPhone" placeholder="Parent Phone">
+        <input id="parentEmail" placeholder="Parent Email">
+        <input id="occupation" placeholder="Occupation">
+
+        <input id="skills" placeholder="Skills">
+        <input id="languages" placeholder="Languages">
+        <input id="goal" placeholder="Career Goal">
+        <input id="hobbies" placeholder="Hobbies">
+        <input id="nationality" placeholder="Nationality">
+
+        <button onclick="saveAbout()">Save About</button>
+      </div>
+
+      <div class="grid">
+        <div class="info-card"><h3>👤 Personal Details</h3><div id="personalDetails"></div></div>
+        <div class="info-card"><h3>🎓 Academic Details</h3><div id="academicDetails"></div></div>
+        <div class="info-card"><h3>👨‍👩‍👦 Parents Details</h3><div id="parentsDetails"></div></div>
+        <div class="info-card"><h3>ℹ️ Other Information</h3><div id="otherDetails"></div></div>
+      </div>
+
+      <div class="info-card">
+        <h3>📄 About Summary</h3>
+        <p id="summaryText">Add your details to generate summary.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="tab-section">
+      <button onclick="toggleForm('projectForm')">+ Add New Project</button>
+
+      <div id="projectForm" class="form-box hidden">
+        <input id="projectTitle" placeholder="Project Title">
+        <input id="projectCategory" placeholder="Category: Web / AI / App">
+        <input id="projectDesc" placeholder="Description">
+        <input id="projectTech" placeholder="Technologies Used">
+        <input id="projectLink" placeholder="Project Link">
+        <input id="githubLink" placeholder="GitHub Link">
+        <input id="projectDate" placeholder="Date">
+        <input id="projectStatus" placeholder="Status: Completed / Ongoing">
+        <button onclick="addProject()">Save Project</button>
+      </div>
+
+      <h2>All Projects</h2>
+      <div class="list-layout">
+        <div id="projectList" class="list-box"></div>
+        <div id="projectDetails" class="details-box">Click a project to view details.</div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" class="tab-section">
+      <button onclick="toggleForm('certForm')">+ Add New Certificate</button>
+
+      <div id="certForm" class="form-box hidden">
+        <select id="certCategory">
+          <option>Studies</option>
+          <option>Personal</option>
+          <option>Curricular</option>
+          <option>Achievements</option>
+        </select>
+
+        <input id="certName" placeholder="Certificate Name">
+        <input id="certAuthority" placeholder="Issuing Authority">
+        <input id="certDate" placeholder="Issue Date">
+        <input id="certId" placeholder="Certificate ID">
+        <input id="certType" placeholder="Document Type">
+        <input id="certDesc" placeholder="Description">
+
+        <label>Upload PDF / Image</label>
+        <input type="file" id="certFile" accept=".pdf,image/*">
+
+        <input id="certLink" placeholder="Optional Google Drive Link">
+
+        <button onclick="addCertificate()">Save Certificate</button>
+      </div>
+
+      <h2>All Certificates</h2>
+      <div class="category-tabs">
+        <button onclick="filterCertificates('All')">All</button>
+        <button onclick="filterCertificates('Studies')">Studies</button>
+        <button onclick="filterCertificates('Personal')">Personal</button>
+        <button onclick="filterCertificates('Curricular')">Curricular</button>
+        <button onclick="filterCertificates('Achievements')">Achievements</button>
+      </div>
+
+      <div class="list-layout">
+        <div id="certList" class="list-box"></div>
+        <div id="certDetails" class="details-box">Click a certificate to view details.</div>
+      </div>
+    </section>
+
+    <!-- SOCIALS -->
+    <section id="socials" class="tab-section">
+      <button onclick="toggleForm('socialForm')">+ Add New Social Link</button>
+
+      <div id="socialForm" class="form-box hidden">
+        <input id="socialPlatform" placeholder="Platform Name">
+        <input id="socialUsername" placeholder="Username">
+        <input id="socialUrl" placeholder="Profile URL">
+        <input id="socialCategory" placeholder="Category: Professional / Personal">
+        <input id="socialDesc" placeholder="Description">
+        <button onclick="addSocial()">Save Social Link</button>
+      </div>
+
+      <h2>All Social Links</h2>
+      <div class="list-layout">
+        <div id="socialList" class="list-box"></div>
+        <div id="socialDetails" class="details-box">Click a social link to view details.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
